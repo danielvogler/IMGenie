@@ -1,0 +1,41 @@
+[default]
+project_id = "your-project-id"
+location = "your-gcp-region"
+bucket_name = "your-gcs-bucket-name"
+source_prefix = ""
+dest_prefix = ""
+
+[default.pipeline]
+run_enhance = true
+run_upscale = true
+overwrite_existing = true
+output_mime_type = "image/jpeg"
+jpeg_quality = 95
+gcs_timeout = 600
+
+[default.enhance]
+model_id = "imagen-3.0-capability-001"
+prompt = """
+Perform a faithful, literal restoration of this image.
+Focus only on technical sharpening, noise reduction, and white balance correction.
+The geometry, shapes, textures, and anatomical structures of all subjects must remain exactly identical to the input.
+Do not add, remove, or alter any details, objects, or features.
+Maintain a flat, neutral color profile with realistic skin tones and organic lighting.
+Ensure the white balance is neutral and saturation remains strictly lifelike.
+Do not add stylization.
+"""
+negative_prompt = """
+extra limbs, extra fingers, missing limbs, fused fingers,
+floating objects, artifacts, distortions, structural errors,
+hallucinations, sprouting objects, anatomical errors, weird growths,
+surreal elements, morphing, cartoonish, oversaturated, HDR, glowing.
+"""
+steps = 50
+
+[default.upscale]
+model_id = "imagen-4.0-upscale-preview"
+factor = "x4"
+factor_int = 4
+enhance_input = true
+image_preservation_factor = 0.5
+max_output_pixels = 17000000
